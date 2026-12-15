@@ -353,14 +353,18 @@
             flex: 1;
             border: 2px solid #000;
             border-radius: 3mm;
-            height: 8mm;
+            min-height: 8mm;
+            height: auto;
             background: rgba(255,255,255,0.3);
             max-width: 130mm;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .field-input {
             width: 100%;
-            height: 100%;
             border: none;
             background: transparent;
             text-align: center;
@@ -370,6 +374,9 @@
             outline: none;
             color: #000;
             font-family: 'Cairo', Arial, sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+            line-height: 1.3;
         }
 
         /* التوقيعات الجانبية */
@@ -410,9 +417,13 @@
             width: 40mm;
             border: 2px solid #000;
             border-radius: 3mm;
-            height: 8mm;
+            min-height: 8mm;
+            height: auto;
             margin-right: 2mm;
             background: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         /* نوع الإصدار */
@@ -435,24 +446,27 @@
             width: 5mm;
             height: 5mm;
             border: 2px solid #000;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: rgba(255,255,255,0.3);
             border-radius: 1mm;
-        }
-
-        .check-box.checked {
-            background: #4caf50;
+            flex-shrink: 0;
             position: relative;
         }
 
-        .check-box.checked::after {
-            content: '✓';
-            color: white;
-            font-size: 8pt;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+        .check-box svg {
+            display: none;
+            width: 3.8mm;
+            height: 3.8mm;
+        }
+
+        .check-box.checked {
+            background: #c8e6c9;
+        }
+
+        .check-box.checked svg {
+            display: block;
         }
 
         /* التوقيعات الرئيسية */
@@ -622,6 +636,15 @@
             .check-box {
                 background: rgba(255,255,255,0.3) !important;
                 border: 2px solid #000 !important;
+            }
+
+            .check-box.checked {
+                background: #c8e6c9 !important;
+                border: 2px solid #000 !important;
+            }
+
+            .check-box.checked svg {
+                display: block !important;
             }
 
             .content {
@@ -833,7 +856,7 @@
                 <div class="field-row">
                     <label class="field-label">الاسم الرباعي واللقب:</label>
                     <div class="field-input-box">
-                        <input type="text" class="field-input" id="fullName" readonly>
+                        <div class="field-input" id="fullName"></div>
                     </div>
                 </div>
 
@@ -841,16 +864,16 @@
                 <div class="field-row">
                     <label class="field-label">الاسم باللغة الانكليزية:</label>
                     <div class="field-input-box">
-                        <input type="text" class="field-input" id="englishName" dir="ltr" readonly>
+                        <div class="field-input" id="englishName" dir="ltr"></div>
                     </div>
                 </div>
 
                 <!-- العنوان الوظيفي + توقيع -->
                 <div class="field-row" style="justify-content: space-between;">
-                    <div style="display: flex; align-items: center; flex: 1;">
+                    <div style="display: flex; align-items: center; flex: 1; min-width: 0;">
                         <label class="field-label">العنوان الوظيفي الحالي:</label>
-                        <div class="field-input-box" style="max-width: 68mm;">
-                            <input type="text" class="field-input" id="jobTitle" readonly>
+                        <div class="field-input-box" style="max-width: none;">
+                            <div class="field-input" id="jobTitle"></div>
                         </div>
                     </div>
                     <div class="signature-side">توقيع صاحب الطلب</div>
@@ -858,10 +881,10 @@
 
                 <!-- المنصب + توقيع -->
                 <div class="field-row" style="justify-content: space-between;">
-                    <div style="display: flex; align-items: center; flex: 1;">
+                    <div style="display: flex; align-items: center; flex: 1; min-width: 0;">
                         <label class="field-label">المنصب:</label>
-                        <div class="field-input-box" style="max-width: 68mm;">
-                            <input type="text" class="field-input" id="position" readonly>
+                        <div class="field-input-box" style="max-width: none;">
+                            <div class="field-input" id="position"></div>
                         </div>
                     </div>
                     <div class="signature-side">توقيع مدير القسم</div>
@@ -869,10 +892,10 @@
 
                 <!-- اسم الدائرة -->
                 <div class="field-row" style="justify-content: space-between; margin-bottom: 2mm;">
-                    <div style="display: flex; align-items: center; flex: 1;">
+                    <div style="display: flex; align-items: center; flex: 1; min-width: 0;">
                         <label class="field-label">اسم الدائرة أو المديرية:</label>
-                        <div class="field-input-box" style="max-width: 68mm;">
-                            <input type="text" class="field-input" id="circleName" readonly>
+                        <div class="field-input-box" style="max-width: none;">
+                            <div class="field-input" id="circleName"></div>
                         </div>
                     </div>
                     <div style="width: 46mm; margin-right: 4mm;"></div>
@@ -883,24 +906,24 @@
                     <div class="mobile-section">
                         <label class="field-label">رقم الموبايل:</label>
                         <div class="mobile-box">
-                            <input type="text" class="field-input" id="mobileNumber" dir="ltr" readonly>
+                            <div class="field-input" id="mobileNumber" dir="ltr"></div>
                         </div>
                     </div>
                     <div class="issue-types">
                         <label class="issue-item">
-                            <span class="check-box" id="check-new" data-value="new"></span>
+                            <span class="check-box" id="check-new" data-value="new"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
                             <span>إصدار جديد</span>
                         </label>
                         <label class="issue-item">
-                            <span class="check-box" id="check-replace" data-value="replace"></span>
+                            <span class="check-box" id="check-replace" data-value="replace"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
                             <span>تبديل</span>
                         </label>
                         <label class="issue-item">
-                            <span class="check-box" id="check-damaged" data-value="damaged"></span>
+                            <span class="check-box" id="check-damaged" data-value="damaged"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
                             <span>بدل تالف</span>
                         </label>
                         <label class="issue-item">
-                            <span class="check-box" id="check-lost" data-value="lost"></span>
+                            <span class="check-box" id="check-lost" data-value="lost"><svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
                             <span>بدل ضائع</span>
                         </label>
                     </div>
@@ -986,11 +1009,98 @@
         // متغير لتخزين نوع الإصدار المختار
         let selectedIssueType = null;
 
+        // تحديث مربعات الاختيار في استمارة الطباعة
+        function updatePrintCheckboxes(issueType) {
+            document.querySelectorAll('.check-box').forEach(box => box.classList.remove('checked'));
+            if (issueType) {
+                const checkBox = document.getElementById('check-' + issueType);
+                if (checkBox) checkBox.classList.add('checked');
+            }
+        }
+
+        // ملاءمة النص الطويل داخل حقول استمارة الطباعة بدون قص
+        function fitFieldText(el) {
+            if (!el) return;
+            const box = el.closest('.field-input-box, .mobile-box');
+            el.style.fontSize = '';
+            el.style.whiteSpace = 'nowrap';
+            el.style.wordBreak = '';
+            el.style.lineHeight = '';
+            el.style.padding = '';
+            if (box) {
+                box.style.height = '';
+                box.style.minHeight = '';
+            }
+
+            const text = (el.textContent || '').trim();
+            if (!text || el.clientWidth === 0) return;
+
+            let fontSizePt = 11;
+            const minSingleLinePt = 8;
+            while (el.scrollWidth > el.clientWidth && fontSizePt > minSingleLinePt) {
+                fontSizePt -= 0.5;
+                el.style.fontSize = fontSizePt + 'pt';
+            }
+
+            if (el.scrollWidth > el.clientWidth) {
+                fontSizePt = 10;
+                el.style.fontSize = fontSizePt + 'pt';
+                el.style.whiteSpace = 'normal';
+                el.style.wordBreak = 'break-word';
+                el.style.lineHeight = '1.25';
+                el.style.padding = '1mm 3mm';
+                if (box) {
+                    box.style.height = 'auto';
+                    box.style.minHeight = '8mm';
+                }
+                const maxBoxHeightPx = 56;
+                while (box && box.scrollHeight > maxBoxHeightPx && fontSizePt > 6.5) {
+                    fontSizePt -= 0.5;
+                    el.style.fontSize = fontSizePt + 'pt';
+                }
+            }
+        }
+
+        function fitAllPrintFields() {
+            const printContainer = document.getElementById('printFormContainer');
+            if (!printContainer) return;
+
+            const wasHidden = window.getComputedStyle(printContainer).display === 'none';
+            let prevStyle = '';
+            if (wasHidden) {
+                prevStyle = printContainer.getAttribute('style') || '';
+                printContainer.style.cssText = 'display: block !important; position: fixed !important; left: -99999px !important; top: 0 !important; visibility: hidden !important; width: 210mm !important;';
+            }
+
+            document.querySelectorAll('#printFormContainer .field-input').forEach(fitFieldText);
+
+            if (wasHidden) {
+                if (prevStyle) {
+                    printContainer.setAttribute('style', prevStyle);
+                } else {
+                    printContainer.removeAttribute('style');
+                }
+            }
+        }
+
+        // تعبئة حقول استمارة الطباعة
+        function populatePrintForm(data) {
+            document.getElementById('fullName').textContent = data.fullName || '';
+            document.getElementById('englishName').textContent = data.englishName || '';
+            document.getElementById('jobTitle').textContent = data.jobTitle || '';
+            document.getElementById('position').textContent = data.position || '';
+            document.getElementById('circleName').textContent = data.circleName || '';
+            document.getElementById('mobileNumber').textContent = data.mobileNumber || '';
+            updatePrintCheckboxes(data.issueType);
+            fitAllPrintFields();
+        }
+
         // اختيار نوع الإصدار
         function selectIssueType(btn) {
             document.querySelectorAll('.issue-type-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             selectedIssueType = btn.dataset.value;
+            updatePrintCheckboxes(selectedIssueType);
         }
 
         // تعبئة الاستمارة
@@ -1013,25 +1123,6 @@
                 return;
             }
 
-            // نقل البيانات إلى الاستمارة
-            document.getElementById('fullName').value = fullName;
-            document.getElementById('englishName').value = englishName;
-            document.getElementById('jobTitle').value = jobTitle;
-            document.getElementById('position').value = position;
-            document.getElementById('circleName').value = circleName;
-            document.getElementById('mobileNumber').value = mobileNumber;
-
-            // تحديث مربعات الاختيار
-            document.querySelectorAll('.check-box').forEach(box => box.classList.remove('checked'));
-            if (selectedIssueType) {
-                const checkBox = document.getElementById('check-' + selectedIssueType);
-                if (checkBox) checkBox.classList.add('checked');
-            }
-
-            // حفظ في localStorage
-            saveToStorage();
-
-            // حفظ في Firebase
             const formData = {
                 fullName: fullName,
                 englishName: englishName,
@@ -1043,6 +1134,13 @@
                 timestamp: new Date().toISOString()
             };
 
+            // نقل البيانات إلى الاستمارة
+            populatePrintForm(formData);
+
+            // حفظ في localStorage
+            saveToStorage();
+
+            // حفظ في Firebase
             if (window.saveToFirebase) {
                 window.saveToFirebase(formData).then(success => {
                     if(success) {
@@ -1058,11 +1156,12 @@
 
         // طباعة الاستمارة
         function printForm() {
-            const fullName = document.getElementById('fullName').value;
+            const fullName = document.getElementById('fullName').textContent.trim();
             if (!fullName) {
                 alert('الرجاء تعبئة الاستمارة أولاً بالضغط على "تعبئة الاستمارة"');
                 return;
             }
+            fitAllPrintFields();
             window.print();
         }
 
@@ -1080,10 +1179,11 @@
             selectedIssueType = null;
 
             // مسح الاستمارة
-            document.querySelectorAll('.field-input').forEach(input => {
-                input.value = '';
+            document.querySelectorAll('.field-input').forEach(el => {
+                el.textContent = '';
+                fitFieldText(el);
             });
-            document.querySelectorAll('.check-box').forEach(box => box.classList.remove('checked'));
+            updatePrintCheckboxes(null);
 
             // مسح من التخزين
             localStorage.clear();
@@ -1127,20 +1227,15 @@
                 }
 
                 // تعبئة الاستمارة تلقائياً
-                document.getElementById('fullName').value = data.fullName || '';
-                document.getElementById('englishName').value = data.englishName || '';
-                document.getElementById('jobTitle').value = data.jobTitle || '';
-                document.getElementById('position').value = data.position || '';
-                document.getElementById('circleName').value = data.circleName || '';
-                document.getElementById('mobileNumber').value = data.mobileNumber || '';
-
-                if (data.issueType) {
-                    const checkBox = document.getElementById('check-' + data.issueType);
-                    if (checkBox) checkBox.classList.add('checked');
-                }
+                populatePrintForm(data);
             } catch (e) {
                 console.error('Error restoring data:', e);
             }
+        }
+
+        window.addEventListener('beforeprint', fitAllPrintFields);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitAllPrintFields);
         }
 
         // استعادة البيانات عند التحميل
@@ -1159,7 +1254,10 @@
                 const printBtn = document.createElement('button');
                 printBtn.innerHTML = '🖨️ طباعة الاستمارة';
                 printBtn.style.cssText = 'position:fixed; top:20px; right:20px; padding:15px 30px; background:#0d4a1c; color:white; font-size:16pt; font-weight:bold; border:none; border-radius:10px; cursor:pointer; z-index:9999; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-family:Cairo;';
-                printBtn.onclick = () => window.print();
+                printBtn.onclick = () => {
+                    fitAllPrintFields();
+                    window.print();
+                };
                 document.body.appendChild(printBtn);
 
                 // 4. إخفاء الزر العائم عند الطباعة الفعلية
@@ -1172,22 +1270,11 @@
                 if (saved) {
                     try {
                         const data = JSON.parse(saved);
-                        // تعبئة الحقول
-                        document.getElementById('fullName').value = data.fullName || '';
-                        document.getElementById('englishName').value = data.englishName || '';
-                        document.getElementById('jobTitle').value = data.jobTitle || '';
-                        document.getElementById('position').value = data.position || '';
-                        document.getElementById('circleName').value = data.circleName || '';
-                        document.getElementById('mobileNumber').value = data.mobileNumber || '';
-
-                        // تفعيل خيار نوع الإصدار
-                        if (data.issueType) {
-                            const checkBox = document.getElementById('check-' + data.issueType);
-                            if (checkBox) checkBox.classList.add('checked');
-                        }
+                        populatePrintForm(data);
                         
                         // بدء الطباعة تلقائياً للتسهيل
                         setTimeout(() => {
+                            fitAllPrintFields();
                             window.print();
                         }, 500);
 
