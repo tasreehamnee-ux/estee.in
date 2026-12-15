@@ -347,6 +347,7 @@
             white-space: nowrap;
             margin-left: 3mm;
             color: #000;
+            flex-shrink: 0;
         }
 
         .field-input-box {
@@ -361,6 +362,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .field-input-box.auto-width {
+            flex: 0 1 auto;
+            min-width: 48mm;
+            max-width: 100%;
         }
 
         .field-input {
@@ -397,6 +404,7 @@
             padding-top: 12mm;
             text-align: center;
             line-height: 1.2;
+            flex-shrink: 0;
         }
 
         /* صف الموبايل ونوع الإصدار */
@@ -872,7 +880,7 @@
                 <div class="field-row" style="justify-content: space-between;">
                     <div style="display: flex; align-items: center; flex: 1; min-width: 0;">
                         <label class="field-label">العنوان الوظيفي الحالي:</label>
-                        <div class="field-input-box" style="max-width: none;">
+                        <div class="field-input-box auto-width">
                             <div class="field-input" id="jobTitle"></div>
                         </div>
                     </div>
@@ -883,7 +891,7 @@
                 <div class="field-row" style="justify-content: space-between;">
                     <div style="display: flex; align-items: center; flex: 1; min-width: 0;">
                         <label class="field-label">المنصب:</label>
-                        <div class="field-input-box" style="max-width: none;">
+                        <div class="field-input-box auto-width">
                             <div class="field-input" id="position"></div>
                         </div>
                     </div>
@@ -891,14 +899,11 @@
                 </div>
 
                 <!-- اسم الدائرة -->
-                <div class="field-row" style="justify-content: space-between; margin-bottom: 2mm;">
-                    <div style="display: flex; align-items: center; flex: 1; min-width: 0;">
-                        <label class="field-label">اسم الدائرة أو المديرية:</label>
-                        <div class="field-input-box" style="max-width: none;">
-                            <div class="field-input" id="circleName"></div>
-                        </div>
+                <div class="field-row" style="margin-bottom: 2mm;">
+                    <label class="field-label">اسم الدائرة أو المديرية:</label>
+                    <div class="field-input-box auto-width">
+                        <div class="field-input" id="circleName"></div>
                     </div>
-                    <div style="width: 46mm; margin-right: 4mm;"></div>
                 </div>
 
                 <!-- رقم الموبايل + نوع الإصدار -->
